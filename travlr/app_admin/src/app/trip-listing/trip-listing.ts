@@ -28,6 +28,13 @@ addTrip(): void {
   this.router.navigate(['add-trip']);
 }
 
+
+ // called when a card reports that its trip was deleted
+  onTripDeleted(): void {
+    this.getTrips();
+  }
+
+
   private getTrips(): void {
     this.tripData.getTrips().subscribe({
       next: (value: Trip[]) => {

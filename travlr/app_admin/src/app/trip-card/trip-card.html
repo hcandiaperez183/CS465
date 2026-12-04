@@ -7,4 +7,8 @@
     <p class="card-text fw-bold">${{ trip.perPerson }} per person</p>
     <div class="card-text" [innerHTML]="trip.description"></div>
   </div>
+  <div class="card-footer">
+    <button class="btn btn-info btn-sm" (click)="editTrip(trip)">Edit Trip</button>
+    <button class="btn btn-danger btn-sm ms-2" (click)="deleteTrip(trip)">Delete Trip</button>
+  </div>
 </div>
