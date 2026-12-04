@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
-import { TripListing } from './trip-listing/trip-listing';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
-  imports: [TripListing],
+  imports: [RouterOutlet],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
