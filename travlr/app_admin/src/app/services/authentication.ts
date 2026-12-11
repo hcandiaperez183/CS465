@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@angular/core';
+import { Inject, Injectable, signal } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 import { BROWSER_STORAGE } from '../storage';
 import { User } from '../models/user';
@@ -9,21 +9,28 @@ import { TripData } from './trip-data';
 export class Authentication {
   private tokenKey = 'travlr-token';
 
+  // A signal, so every component that shows login state updates when it changes
+  private token = signal('');
+
   constructor(
     @Inject(BROWSER_STORAGE) private storage: Storage,
     private tripData: TripData
-  ) {}
+  ) {
+    this.token.set(this.storage.getItem(this.tokenKey) ?? '');
+  }
 
   getToken(): string {
-    return this.storage.getItem(this.tokenKey) ?? '';
+    return this.token();
   }
 
   saveToken(token: string): void {
     this.storage.setItem(this.tokenKey, token);
+    this.token.set(token);
   }
 
   logout(): void {
     this.storage.removeItem(this.tokenKey);
+    this.token.set('');
   }
 
   // Logged in = we have a token and it hasn't expired yet
