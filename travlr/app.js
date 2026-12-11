@@ -1,3 +1,5 @@
+require('dotenv').config(); // MODULE 7: load JWT_SECRET from .env (must be first)
+
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
@@ -9,9 +11,11 @@ var usersRouter = require('./app_server/routes/users');
 var travelRouter = require('./app_server/routes/travel');
 var apiRouter = require('./app_api/routes/index'); // NEW: API routes
 var handlebars = require('hbs');
+var passport = require('passport'); // MODULE 7
 
 // NEW: bring in the database
 require('./app_api/models/db');
+require('./app_api/config/passport'); // MODULE 7: login strategy
 
 var app = express();
 
@@ -28,6 +32,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+app.use(passport.initialize()); // MODULE 7
 
 // Enable CORS so the Angular admin app can call the API
 app.use('/api', (req, res, next) => {
@@ -37,7 +42,6 @@ app.use('/api', (req, res, next) => {
   if (req.method === 'OPTIONS') return res.sendStatus(200);
   next();
 });
-
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);

@@ -1,0 +1,14 @@
+<nav class="navbar navbar-expand navbar-dark bg-dark px-3">
+  <a class="navbar-brand" routerLink="/">Travlr Getaways Admin</a>
+  <ul class="navbar-nav ms-auto">
+    @if (isLoggedIn()) {
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/" (click)="onLogout()">Log Out</a>
+      </li>
+    } @else {
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/login">Log In</a>
+      </li>
+    }
+  </ul>
+</nav>

@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { TripData } from '../services/trip-data';
+import { Authentication } from '../services/authentication';
 
 @Component({
   imports: [CommonModule],
@@ -15,8 +16,13 @@ export class TripCard {
 
   constructor(
     private router: Router,
-    private tripData: TripData
+    private tripData: TripData,
+    private authentication: Authentication
   ) {}
+
+  isLoggedIn(): boolean {
+    return this.authentication.isLoggedIn();
+  }
 
   editTrip(trip: any): void {
     // stash the code so the edit page knows which trip to load

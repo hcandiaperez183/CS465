@@ -28,5 +28,6 @@ process.on('SIGTERM', () => { gracefulShutdown('app shutdown'); process.exit(0);
 
 connect();
 require('./travlr');
+require('./user');
 
 module.exports = mongoose;

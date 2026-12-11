@@ -1,7 +1,9 @@
 <div class="container mt-4">
   <h2 class="mb-2">Travlr Getaways Admin</h2>
   <p class="text-muted">{{ message() }}</p>
-  <button class="btn btn-success mb-4" (click)="addTrip()">Add Trip</button>
+  @if (isLoggedIn()) {
+    <button class="btn btn-success mb-4" (click)="addTrip()">Add Trip</button>
+  }
   <div class="row">
     @for (trip of trips(); track trip.code) {
       <div class="col-md-4 mb-4">
